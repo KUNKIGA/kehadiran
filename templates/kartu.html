@@ -1,0 +1,17 @@
+
+{% extends "base.html" %}
+{% block content %}
+<div class="max-w-md mx-auto bg-gradient-to-br from-blue-50 to-white p-6 rounded-2xl shadow-sm">
+  <div class="text-center mb-4">
+    <div class="text-xs text-gray-500">Kartu ID Siswa</div>
+    <div class="text-xl font-semibold">{{ s.Nama_Siswa }}</div>
+    <div class="text-sm text-gray-600">Kelas {{ s.Kelas }} • ID {{ s.ID_Siswa }}</div>
+  </div>
+  <div class="flex items-center justify-center">
+    <img class="rounded-xl border" src="{{ url_for('qr_image', id_siswa=s.ID_Siswa) }}" alt="QR Kartu Siswa" width="220" height="220">
+  </div>
+  <div class="mt-4 text-center">
+    <button onclick="window.print()" class="px-4 py-2 rounded-xl bg-blue-600 text-white">Cetak</button>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,36 @@
+
+{% extends "base.html" %}
+{% block content %}
+<div class="bg-white p-6 rounded-2xl shadow-sm">
+  <form class="mb-4">
+    <label class="text-sm text-gray-600 mr-2">Tanggal:</label>
+    <input type="date" name="tanggal" value="{{ target_date }}" class="border rounded-xl px-2 py-1 text-sm">
+    <button class="ml-2 px-3 py-1 rounded-xl bg-gray-800 text-white text-sm">Terapkan</button>
+  </form>
+
+  <table class="w-full text-sm">
+    <thead>
+      <tr class="text-left border-b">
+        <th class="py-2">ID Siswa</th>
+        <th>Nama</th>
+        <th>Kelas</th>
+        <th>Jam</th>
+        <th>Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for a in records %}
+      <tr class="border-b hover:bg-gray-50">
+        <td class="py-2">{{ a.ID_Siswa }}</td>
+        <td>{{ siswa_map[a.ID_Siswa].Nama_Siswa if siswa_map.get(a.ID_Siswa) else '-' }}</td>
+        <td>{{ siswa_map[a.ID_Siswa].Kelas if siswa_map.get(a.ID_Siswa) else '-' }}</td>
+        <td>{{ a.Jam }}</td>
+        <td>{{ a.Status }}</td>
+      </tr>
+      {% else %}
+      <tr><td colspan="5" class="py-4 text-center text-gray-500">Belum ada data untuk tanggal ini.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

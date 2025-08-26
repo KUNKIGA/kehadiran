@@ -1,0 +1,38 @@
+
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Absensi Siswa QR - Hostable</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body class="min-h-screen bg-gray-50 text-gray-800">
+    <nav class="bg-white border-b sticky top-0 z-10 shadow-sm">
+      <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+        <div class="font-bold text-lg">Absensi Siswa QR</div>
+        <div class="space-x-4 text-sm">
+          <a href="{{ url_for('home') }}" class="hover:text-blue-600">Dashboard</a>
+          <a href="{{ url_for('siswa') }}" class="hover:text-blue-600">Data Siswa</a>
+          <a href="{{ url_for('scan') }}" class="hover:text-blue-600">Scan QR</a>
+          <a href="{{ url_for('absensi_list') }}" class="hover:text-blue-600">Rekap</a>
+        </div>
+      </div>
+    </nav>
+    <main class="max-w-6xl mx-auto px-4 py-6">
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+          <div class="space-y-2 mb-4">
+            {% for cat, msg in messages %}
+              <div class="p-3 rounded-lg {{ 'bg-green-100 text-green-800' if cat=='success' else 'bg-red-100 text-red-800' }}">{{ msg }}</div>
+            {% endfor %}
+          </div>
+        {% endif %}
+      {% endwith %}
+      {% block content %}{% endblock %}
+    </main>
+    <footer class="text-center py-8 text-xs text-gray-500">
+      &copy; 2025 Absensi Siswa QR — Hostable Web App
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,64 @@
+
+{% extends "base.html" %}
+{% block content %}
+<div class="grid md:grid-cols-2 gap-6">
+  <div class="bg-white p-6 rounded-2xl shadow-sm">
+    <h2 class="font-semibold mb-4">Tambah Siswa</h2>
+    <form method="post" class="space-y-3">
+      <div>
+        <label class="block text-sm mb-1">ID_Siswa</label>
+        <input name="ID_Siswa" class="w-full border rounded-xl px-3 py-2" placeholder="contoh: 2025-001" required>
+      </div>
+      <div>
+        <label class="block text-sm mb-1">Nama_Siswa</label>
+        <input name="Nama_Siswa" class="w-full border rounded-xl px-3 py-2" placeholder="Nama lengkap" required>
+      </div>
+      <div>
+        <label class="block text-sm mb-1">Kelas</label>
+        <input name="Kelas" class="w-full border rounded-xl px-3 py-2" placeholder="contoh: 6A" required>
+      </div>
+      <div>
+        <label class="block text-sm mb-1">No. WhatsApp (E.164) - contoh: +62812345678</label>
+        <input name="Phone" class="w-full border rounded-xl px-3 py-2" placeholder="+628123..." >
+      </div>
+      <div>
+        <label class="block text-sm mb-1">QR_Code (opsional)</label>
+        <input name="QR_Code" class="w-full border rounded-xl px-3 py-2" placeholder="Biarkan kosong untuk otomatis SID:ID_Siswa">
+      </div>
+      <button class="px-4 py-2 bg-blue-600 text-white rounded-xl">Simpan</button>
+    </form>
+  </div>
+
+  <div class="bg-white p-6 rounded-2xl shadow-sm overflow-auto">
+    <h2 class="font-semibold mb-4">Daftar Siswa</h2>
+    <table class="w-full text-sm">
+      <thead>
+        <tr class="text-left border-b">
+          <th class="py-2">ID</th>
+          <th>Nama</th>
+          <th>Kelas</th>
+          <th>WA</th>
+          <th class="text-right">Aksi</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for s in siswa %}
+        <tr class="border-b hover:bg-gray-50">
+          <td class="py-2">{{ s.ID_Siswa }}</td>
+          <td>{{ s.Nama_Siswa }}</td>
+          <td>{{ s.Kelas }}</td>
+          <td>{{ s.Phone or '-' }}</td>
+          <td class="text-right space-x-2">
+            <a class="text-blue-600" href="{{ url_for('kartu', id_siswa=s.ID_Siswa) }}" target="_blank">Kartu</a>
+            <form action="{{ url_for('siswa') }}" method="post" style="display:inline;" onsubmit="return confirm('Hapus siswa?')">
+            </form>
+          </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="5" class="py-4 text-center text-gray-500">Belum ada data siswa.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}
